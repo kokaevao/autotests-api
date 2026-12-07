@@ -2,7 +2,7 @@ from httpx import Response
 from clients.api_client import ApiClient
 from clients.private_http_builder import AuthenticationUserSchema, get_private_http_client
 from clients.courses.courses_schema import GetCoursesQuerySchema, CreateCourseRequestSchema, \
-    UpdateCoursesRequestSchema, CreateCourseResponseSchema
+    UpdateCourseRequestSchema, CreateCourseResponseSchema
 
 
 class CoursesClient(ApiClient):
@@ -37,7 +37,7 @@ class CoursesClient(ApiClient):
         """
         return self.post("/api/v1/courses", json=request.model_dump(by_alias=True))
 
-    def update_course_api(self, course_id: str, request: UpdateCoursesRequestSchema) -> Response:
+    def update_course_api(self, course_id: str, request: UpdateCourseRequestSchema) -> Response:
         """
         Метод обновления курса.
 
